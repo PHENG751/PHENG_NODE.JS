@@ -1,0 +1,198 @@
+:root {
+    color-scheme: light;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    --ink: #17213a;
+    --muted: #64708a;
+    --line: #dce3f0;
+    --accent: #5548e8;
+    --accent-dark: #4336ca;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 18px;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 12% 12%, rgba(119, 105, 255, 0.13), transparent 34rem),
+        radial-gradient(ellipse at 88% 90%, rgba(73, 158, 255, 0.12), transparent 30rem),
+        #f5f7fc;
+    color: var(--ink);
+    font-family: inherit;
+}
+
+.container {
+    width: min(100%, 560px);
+    padding: clamp(26px, 6vw, 46px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 28px 70px rgba(37, 49, 88, 0.12),
+        0 3px 12px rgba(37, 49, 88, 0.04);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    margin: 0 0 30px;
+    color: var(--ink);
+    background: linear-gradient(100deg, #5548e8 0%, #f188ff 52%, #8b4ce0 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(1.35rem, 4vw, 1.7rem);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin: 0 0 8px;
+    color: #35415c;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    margin: 0 0 21px;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    background-color: #f9faff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.96rem;
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+input,
+select {
+    min-height: 49px;
+}
+
+select {
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 136px;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #99a3b7;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #b7c1d5;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(85, 72, 232, 0.12);
+}
+
+button {
+    position: relative;
+    overflow: hidden;
+    min-height: 50px;
+    margin-top: 1px;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(115deg, #6558f5, #493cda);
+    color: #fff;
+    font: inherit;
+    font-size: 0.97rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(79, 65, 220, 0.2);
+    transition: box-shadow 220ms ease, filter 220ms ease, transform 220ms ease;
+}
+
+button::before {
+    position: absolute;
+    inset: -60% auto -60% -45%;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+    content: "";
+    pointer-events: none;
+    transform: translateX(-130%) skewX(-20deg);
+}
+
+button:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 13px 28px rgba(79, 65, 220, 0.3);
+    transform: translateY(-2px);
+}
+
+button:hover::before {
+    animation: button-shine 750ms ease-out;
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(85, 72, 232, 0.35);
+    outline-offset: 3px;
+}
+
+button:active {
+    box-shadow: 0 5px 12px rgba(79, 65, 220, 0.22);
+    transform: translateY(0) scale(0.98);
+}
+
+@keyframes button-shine {
+    to {
+        transform: translateX(500%) skewX(-20deg);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 22px 14px;
+    }
+
+    .container {
+        border-radius: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    button:hover,
+    button:active {
+        transform: none;
+    }
+}
